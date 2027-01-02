@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "fr.valmirabelle.jeu",
+      "sha256_cert_fingerprints": [
+        "2F:90:F9:4A:8C:5A:8A:AE:28:5F:9B:8B:4C:4C:A2:6B:50:60:8F:A8:99:45:5C:3C:4F:87:52:6F:A5:66:99:E7"
+      ]
+    }
+  }
+]

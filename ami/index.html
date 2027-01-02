@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Val-Mirabelle : un ami t'invite !</title>
+<meta name="description" content="Un ami t'invite à Val-Mirabelle, le jeu de ferme sans publicité.">
+<meta property="og:title" content="Un ami t'invite à Val-Mirabelle !">
+<meta property="og:description" content="Devenez amis et gagnez des décors uniques. Jeu de ferme sans publicité, pour Android.">
+<meta property="og:image" content="https://apps.lgm42.eu/fichiers/val-mirabelle.jpg">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/fichiers/icone.png">
+<link rel="stylesheet" href="/fichiers/style.css">
+<style>.code{font:600 46px Fredoka,sans-serif;letter-spacing:2px;color:#a3480f;margin:6px 0 14px}.b{display:block;max-width:420px;margin:12px 0;padding:14px 20px;border:4px solid #4a2f20;border-radius:20px;background:#9ad65c;color:#3a2417;font:600 21px Fredoka,sans-serif;text-align:center;text-decoration:none}.b+.b{background:#ffd76a}[hidden]{display:none}</style>
+</head>
+<body>
+<header><div class="l"><a href="/">Lgm42apps</a></div></header>
+<main class="l">
+<h1 id="t">Un ami t'invite à Val-Mirabelle&nbsp;!</h1>
+<div id="avec" hidden><p id="sc">Son code&nbsp;:</p><p class="code" id="code"></p></div>
+<a class="b" id="ouvre" hidden>J'ai déjà le jeu&nbsp;: l'ouvrir</a>
+<a class="b" id="inst" href="https://play.google.com/store/apps/details?id=fr.valmirabelle.jeu">Installer le jeu</a>
+<p id="apres">Une fois le jeu installé, touche de nouveau le lien de ton ami&nbsp;: vous serez amis, et tu gagneras un décor.</p>
+<p class="d" id="and">Pour téléphones et tablettes Android.</p>
+<section class="jeu"><img src="/fichiers/val-mirabelle.jpg" width="980" height="490" alt="Val-Mirabelle"></section>
+</main>
+<footer><div class="l">Lgm42apps · <a href="mailto:contact@lgm42.eu">contact@lgm42.eu</a></div></footer>
+<script>
+// Le code est après le « # » : le navigateur ne l'envoie pas au site.
+const T={en:["A friend invites you to Val-Mirabelle!","Their code:","I already have the game: open it","Install the game","Once the game is installed, tap your friend's link again: you'll be friends, and you'll win a decoration.","For Android phones and tablets."],
+es:["¡Un amigo te invita a Val-Mirabelle!","Su código:","Ya tengo el juego: abrirlo","Instalar el juego","Cuando el juego esté instalado, vuelve a tocar el enlace de tu amigo: seréis amigos y ganarás una decoración.","Para teléfonos y tabletas Android."]};
+const l=(navigator.language||"fr").slice(0,2),x=l=="fr"?null:T[l]||T.en,$=i=>document.getElementById(i);
+if(x){document.documentElement.lang=l in T?l:"en";["t","sc","ouvre","inst","apres","and"].forEach((i,n)=>$(i).textContent=x[n]);document.title=x[0]}
+function lis(){
+  const c=location.hash.replace(/[^0-9]/g,""),ok=c.length==8;
+  $("avec").hidden=!ok;$("ouvre").hidden=!ok||!/Android/i.test(navigator.userAgent);
+  if(ok){$("code").textContent=c.slice(0,4)+" "+c.slice(4);$("ouvre").href="intent://ami/"+c+"#Intent;scheme=valmirabelle;package=fr.valmirabelle.jeu;S.browser_fallback_url="+encodeURIComponent($("inst").href)+";end"}
+}
+lis();addEventListener("hashchange",lis);
+</script>
+</body>
+</html>
